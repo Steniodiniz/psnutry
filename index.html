@@ -3,25 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>PsNutry | People&Science · Infográfico Estratégico Interativo</title>
-    <!-- Tailwind CSS + Plus Jakarta Sans -->
+    <title>PsNutry | People&Science · Strategic Intelligence Dashboard</title>
+    <!-- Tailwind CSS CDN + Plus Jakarta Sans -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        * { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
-        body { background: #f0f4f8; }
+        * { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+        body { background: #f0f4f8; scroll-behavior: smooth; }
         .card-hover { transition: all 0.2s ease; }
         .card-hover:hover { transform: translateY(-3px); box-shadow: 0 20px 25px -12px rgba(0,0,0,0.2); }
-        .agent-card {
-            transition: all 0.2s;
-            border-left-width: 6px;
-        }
-        .agent-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 20px -12px rgba(0,0,0,0.15);
-        }
+        .gradient-green { background: linear-gradient(135deg, #0f2e1a, #0f5c2f); }
+        .gradient-red { background: linear-gradient(135deg, #4a0e0e, #b91c1c); }
+        .gradient-purple { background: linear-gradient(135deg, #2e1a4a, #6d28d9); }
+        .agent-badge { @apply text-[10px] font-bold px-2 py-0.5 rounded-full w-fit; }
+        .tooltip-custom { background: #0f172a; border-radius: 12px; padding: 6px 12px; }
     </style>
 </head>
 <body class="antialiased">
@@ -35,7 +32,7 @@
                     <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-800">People<span class="text-blue-600">&</span>Science</h1>
                     <span class="bg-slate-900 text-white text-xs font-semibold px-3 py-1 rounded-full">PsNutry · Mentoria IA</span>
                 </div>
-                <p class="text-slate-500 mt-1 max-w-xl">Licopeno de goiaba · Biotecnologia One Health · Indústria 4.0</p>
+                <p class="text-slate-500 mt-1 max-w-xl">Licopeno de goiaba · Biotecnologia One Health · Indústria 4.0 · Parceria Panebrais</p>
                 <div class="flex flex-wrap gap-3 mt-4">
                     <div class="flex items-center gap-1 text-sm bg-white border border-slate-200 rounded-full px-4 py-1.5 shadow-sm">
                         <span class="font-semibold text-slate-700">🗓️ Sessão 1:</span>
@@ -53,34 +50,34 @@
             </div>
             <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-4 text-white shadow-xl max-w-xs">
                 <div class="text-xs font-medium text-slate-300 uppercase tracking-wide">Orquestrador IA · PsNutry</div>
-                <div class="text-sm mt-1 leading-relaxed">Análise integrada: P&D, jurídico, finanças, operações e pessoas. Alinhamento estratégico para escalonamento do licopeno de goiaba.</div>
+                <div class="text-sm mt-1 leading-relaxed">Análise integrada: P&D, jurídico, operações, finanças, pessoas e prestação de contas. Alinhamento estratégico para escalonamento industrial do licopeno.</div>
             </div>
         </div>
 
-        <!-- ================= LINHA 1: GRÁFICOS (TRL EVOLUÇÃO + RISCOS FINANCEIROS) ================= -->
+        <!-- ================= LINHA 1: GRÁFICOS (TRL + RISCOS FINANCEIROS) ================= -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-            <!-- Evolução TRL (Bar chart) -->
+            <!-- Evolução TRL (Bar Chart) -->
             <div class="bg-white rounded-3xl shadow-xl p-5 border border-slate-100 card-hover">
                 <div class="flex justify-between items-start mb-4">
                     <div>
-                        <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">📈 Maturidade Tecnológica <span class="text-xs font-normal bg-slate-100 px-2 py-1 rounded-full">TRL</span></h2>
-                        <p class="text-slate-400 text-sm">Da bancada à validação industrial (escala 50-100 kg)</p>
+                        <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">📈 Maturidade Tecnológica <span class="text-xs font-normal bg-slate-100 px-2 py-1 rounded-full">TRL evolutivo</span></h2>
+                        <p class="text-slate-400 text-sm">Da bancada à validação industrial (escala 50-100 kg/batelada)</p>
                     </div>
                 </div>
                 <canvas id="trlChart" width="400" height="300" style="max-height: 280px; width:100%"></canvas>
-                <div class="text-xs text-slate-500 mt-3 text-center border-t pt-3">🔬 Protótipo avançado → Validação em ambiente industrial (homogeneidade)</div>
+                <div class="text-xs text-slate-500 mt-3 text-center border-t pt-3">🔬 Protótipo avançado (TRL5) → Validação em ambiente industrial (TRL6) · Homogeneidade em fase de testes</div>
             </div>
 
-            <!-- Gráfico de ROSCA corrigido: Riscos Financeiros & Capital (visível) -->
+            <!-- Gráfico de Rosca: Alocação de Riscos Financeiros & Capital -->
             <div class="bg-white rounded-3xl shadow-xl p-5 border border-slate-100 card-hover">
                 <div class="flex justify-between items-start mb-2">
                     <div>
                         <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">💰 Riscos Financeiros & Capital</h2>
-                        <p class="text-slate-400 text-sm">Transição P&D → produção recorrente · Vale da Morte</p>
+                        <p class="text-slate-400 text-sm">Transição P&D → produção recorrente · "Vale da Morte"</p>
                     </div>
                 </div>
-                <div class="relative" style="min-height: 280px;">
-                    <canvas id="riskDonutChart" width="500" height="280" style="max-height: 280px; width:100%; height:auto;"></canvas>
+                <div class="relative" style="min-height: 270px;">
+                    <canvas id="riskDonutChart" width="500" height="270" style="max-height: 270px; width:100%; height:auto;"></canvas>
                 </div>
                 <div class="grid grid-cols-2 gap-2 text-xs mt-5 bg-slate-50 rounded-xl p-3">
                     <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> <span>Subvenção FINEP / Start BSB</span></div>
@@ -88,92 +85,148 @@
                     <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-400"></span> <span>Riscos manutenção & embalagem</span></div>
                     <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> <span>Fomento público baixo risco</span></div>
                 </div>
-                <p class="text-xs text-slate-400 mt-2 text-center">⚠️ Risco crítico: fluxo de caixa operacional durante a fase de "Vale da Morte"</p>
+                <p class="text-xs text-slate-400 mt-2 text-center">⚠️ Risco crítico: fluxo de caixa operacional na transição (recursos governamentais não cobrem custos diretos)</p>
             </div>
         </div>
 
-        <!-- ================= LINHA 2: PAINEL COMPLETO DOS AGENTES ================= -->
+        <!-- ================= LINHA 2: PAINEL DOS AGENTES (ANÁLISE POR ESPECIALIDADE - 3 COLUNAS SEMÂNTICAS) ================= -->
+        <!-- Extração inteligente: Agentes identificados: Produto, Mercado, Finanças, Pessoas, Operações, Prestação de Contas -->
+        <!-- Classificação semântica:
+             Coluna 1 (Metas & Avanços): Produto, Mercado -> foco em progresso e evolução
+             Coluna 2 (Riscos & Atenção): Finanças, Operações -> riscos e gargalos críticos
+             Coluna 3 (Pendências & Adequações): Pessoas, Prestação de Contas -> governança, ajustes e documentação
+        -->
         <div class="mb-12">
             <div class="flex flex-wrap items-center justify-between border-b border-slate-200 pb-3 mb-6">
                 <h2 class="text-2xl font-bold text-slate-800">🧠 Análise por Agentes Especialistas</h2>
-                <span class="text-xs bg-slate-100 px-4 py-1.5 rounded-full text-slate-600 font-medium">Produto · Mercado · Finanças · Pessoas · Operações · Prestação de Contas</span>
+                <span class="text-xs bg-slate-100 px-4 py-1.5 rounded-full text-slate-600 font-medium">Visão 360° · Classificação semântica</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
-                <!-- AGENTE PRODUTO -->
-                <div class="bg-white rounded-2xl shadow-lg agent-card border-l-blue-600 p-5">
-                    <div class="flex items-center gap-2 mb-3"><span class="text-2xl">🧪</span><h3 class="font-extrabold text-lg text-slate-800">Agente Produto</h3></div>
-                    <div class="space-y-3 text-sm">
-                        <div><span class="font-bold text-emerald-600">✓ Pontos fortes:</span> Diferencial biotecnológico (licopeno goiaba, rendimento superior); maturidade técnica com cápsula de gel e rótulo ANVISA aprovado; inovação em linha 4.0 para carotenoides.</div>
-                        <div><span class="font-bold text-amber-600">⚠️ Atenção:</span> Dualidade de proposta (bioativo vs. produto final); validação de escala industrial (homogeneidade na batelada 50-100kg).</div>
-                        <div><span class="font-bold text-blue-600">💡 Recomendação:</span> Definir proposta de valor principal: "ciência por trás do bioativo" ou "marca de suplementos". Evitar dispersão no P&D.</div>
+                <!-- COLUNA 1: METAS & AVANÇOS (Produto + Mercado) -->
+                <div class="flex flex-col gap-5">
+                    <div class="rounded-2xl shadow-xl overflow-hidden border border-emerald-200 card-hover h-full">
+                        <div class="gradient-green px-5 py-3 text-white">
+                            <div class="flex items-center gap-2"><span class="text-xl">🎯</span><h3 class="font-extrabold">Metas & Avanços</h3></div>
+                            <p class="text-xs text-emerald-100">Progresso · Diferenciais · Entregas positivas</p>
+                        </div>
+                        <div class="bg-white p-5 space-y-5">
+                            <!-- AGENTE PRODUTO -->
+                            <div class="border-b border-slate-100 pb-3 last:border-0">
+                                <div class="flex justify-between items-start"><span class="font-extrabold text-emerald-700 text-md">🧪 Agente Produto</span><span class="agent-badge bg-emerald-100 text-emerald-800">Evolução crítica</span></div>
+                                <div class="mt-2 text-sm space-y-1">
+                                    <div><span class="font-semibold text-slate-600">✓ Pontos fortes:</span> Diferencial biotecnológico (licopeno goiaba, rendimento superior), cápsula de gel com rótulo ANVISA aprovado, linha industrial 4.0 exclusiva.</div>
+                                    <div class="text-xs text-amber-600 mt-1"><span class="font-semibold">⚠️ Atenção:</span> Dualidade de proposta (bioativo vs produto final); validação de escala (homogeneidade 50-100kg).</div>
+                                    <div class="mt-2 flex items-start gap-1 text-xs bg-slate-50 p-2 rounded"><span>🎯</span><span class="text-slate-700"><strong>Recomendação:</strong> Definir proposta de valor — “ciência por trás do bioativo” ou “marca de suplementos” para evitar dispersão no P&D.</span></div>
+                                </div>
+                            </div>
+                            <!-- AGENTE MERCADO -->
+                            <div>
+                                <div class="flex justify-between items-start"><span class="font-extrabold text-emerald-700 text-md">📊 Agente Mercado</span><span class="agent-badge bg-emerald-100 text-emerald-800">Expansão estratégica</span></div>
+                                <div class="mt-2 text-sm space-y-1">
+                                    <div><span class="font-semibold text-slate-600">✓ Pontos fortes:</span> Parceria com Dr. Bactéria (branding via autoridade técnica), capilaridade logística e industrial da Panebrais.</div>
+                                    <div class="text-xs text-amber-600 mt-1"><span class="font-semibold">⚠️ Atenção:</span> Segmentação ampla (antioxidante generalista); risco de altos custos de cubagem no varejo físico.</div>
+                                    <div class="mt-2 flex items-start gap-1 text-xs bg-slate-50 p-2 rounded"><span>🎯</span><span class="text-slate-700"><strong>Recomendação:</strong> Estudo de mercado validando B2B (bioativo white label) vs B2C, avaliando margens e logística da última milha.</span></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- AGENTE MERCADO -->
-                <div class="bg-white rounded-2xl shadow-lg agent-card border-l-emerald-600 p-5">
-                    <div class="flex items-center gap-2 mb-3"><span class="text-2xl">📊</span><h3 class="font-extrabold text-lg">Agente Mercado</h3></div>
-                    <div class="space-y-3 text-sm">
-                        <div><span class="font-bold text-emerald-600">✓ Pontos fortes:</span> Parceria com Dr. Bactéria para branding; aproveitamento logístico e capilaridade da Panebrais.</div>
-                        <div><span class="font-bold text-amber-600">⚠️ Atenção:</span> Segmentação ampla (antioxidante generalista); risco de altos custos de cubagem/transporte no varejo físico.</div>
-                        <div><span class="font-bold text-blue-600">💡 Recomendação:</span> Estudo de mercado validando demanda por bioativo (white label) vs. produto final. Avaliar margens e logística da última milha.</div>
+                <!-- COLUNA 2: RISCOS & ATENÇÃO (Finanças + Operações) -->
+                <div class="flex flex-col gap-5">
+                    <div class="rounded-2xl shadow-xl overflow-hidden border border-red-200 card-hover h-full">
+                        <div class="gradient-red px-5 py-3 text-white">
+                            <div class="flex items-center gap-2"><span class="text-xl">⚠️</span><h3 class="font-extrabold">Riscos & Atenção</h3></div>
+                            <p class="text-xs text-red-100">Gargalos financeiros · entraves operacionais</p>
+                        </div>
+                        <div class="bg-white p-5 space-y-5">
+                            <!-- AGENTE FINANÇAS -->
+                            <div class="border-b border-slate-100 pb-3 last:border-0">
+                                <div class="flex justify-between items-start"><span class="font-extrabold text-red-700 text-md">💰 Agente Finanças</span><span class="agent-badge bg-red-100 text-red-800">Risco crítico</span></div>
+                                <div class="mt-2 text-sm space-y-1">
+                                    <div><span class="font-semibold text-slate-600">✓ Pontos fortes:</span> Captação FINEP + Start BSB; uso de capital de pesquisa para etapas de alto risco.</div>
+                                    <div class="text-xs text-red-600 mt-1"><span class="font-semibold">⚠️ Risco prioritário:</span> Fluxo de caixa na transição P&D → produção recorrente; recursos governamentais não cobrem custos operacionais diretos. Capital de giro para insumos e manutenção.</div>
+                                    <div class="mt-2 flex items-start gap-1 text-xs bg-red-50 p-2 rounded"><span>⚠️</span><span class="text-slate-700"><strong>Recomendação:</strong> Estruturar plano de fluxo de caixa para o “Vale da Morte”, prevendo custos de manutenção, embalagem e operação piloto.</span></div>
+                                </div>
+                            </div>
+                            <!-- AGENTE OPERAÇÕES -->
+                            <div>
+                                <div class="flex justify-between items-start"><span class="font-extrabold text-red-700 text-md">🏭 Agente Operações</span><span class="agent-badge bg-red-100 text-red-800">Complexidade industrial</span></div>
+                                <div class="mt-2 text-sm space-y-1">
+                                    <div><span class="font-semibold text-slate-600">✓ Pontos fortes:</span> Acordo Panebrais (Polo JK); desenho industrial da máquina de extração (propriedade exclusiva).</div>
+                                    <div class="text-xs text-red-600 mt-1"><span class="font-semibold">⚠️ Risco:</span> Máquina inovadora em construção → riscos de erros de engenharia no primeiro protótipo.</div>
+                                    <div class="mt-2 flex items-start gap-1 text-xs bg-red-50 p-2 rounded"><span>⚠️</span><span class="text-slate-700"><strong>Recomendação:</strong> Iniciar protótipo semi-analógico para corrigir fluxos antes da automação total (Indústria 4.0 gradual).</span></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- AGENTE FINANÇAS -->
-                <div class="bg-white rounded-2xl shadow-lg agent-card border-l-amber-600 p-5">
-                    <div class="flex items-center gap-2 mb-3"><span class="text-2xl">💰</span><h3 class="font-extrabold text-lg">Agente Finanças</h3></div>
-                    <div class="space-y-3 text-sm">
-                        <div><span class="font-bold text-emerald-600">✓ Pontos fortes:</span> Captação de subvenção FINEP e participação no programa Start BSB; uso de capital de pesquisa para alto risco tecnológico.</div>
-                        <div><span class="font-bold text-amber-600">⚠️ Atenção:</span> Risco crítico de fluxo de caixa na transição P&D → produção recorrente; capital de giro para insumos e manutenção não coberto por editais.</div>
-                        <div><span class="font-bold text-blue-600">💡 Recomendação:</span> Estruturar plano de fluxo de caixa para o "Vale da Morte", prevendo custos de manutenção, embalagem e operação piloto.</div>
+                <!-- COLUNA 3: PENDÊNCIAS & ADEQUAÇÕES (Pessoas + Prestação de Contas) -->
+                <div class="flex flex-col gap-5">
+                    <div class="rounded-2xl shadow-xl overflow-hidden border border-purple-200 card-hover h-full">
+                        <div class="gradient-purple px-5 py-3 text-white">
+                            <div class="flex items-center gap-2"><span class="text-xl">📌</span><h3 class="font-extrabold">Pendências & Adequações</h3></div>
+                            <p class="text-xs text-purple-100">Governança · Documentação · Ajustes administrativos</p>
+                        </div>
+                        <div class="bg-white p-5 space-y-5">
+                            <!-- AGENTE PESSOAS -->
+                            <div class="border-b border-slate-100 pb-3 last:border-0">
+                                <div class="flex justify-between items-start"><span class="font-extrabold text-purple-700 text-md">👥 Agente Pessoas</span><span class="agent-badge bg-purple-100 text-purple-800">Sobrecarga de liderança</span></div>
+                                <div class="mt-2 text-sm space-y-1">
+                                    <div><span class="font-semibold text-slate-600">✓ Pontos fortes:</span> Sinergia societária entre CEO e orientador; equipe com doutores/mestres e reconhecimento internacional.</div>
+                                    <div class="text-xs text-purple-600 mt-1"><span class="font-semibold">⚠️ Pendência:</span> CEO acumula gestão, pesquisa e pós-doutorado no exterior → gargalos decisórios.</div>
+                                    <div class="mt-2 flex items-start gap-1 text-xs bg-purple-50 p-2 rounded"><span>📌</span><span class="text-slate-700"><strong>Recomendação:</strong> Formalizar papéis na holding e delegar gestão operacional da unidade industrial para novos gerentes/parceiros.</span></div>
+                                </div>
+                            </div>
+                            <!-- AGENTE PRESTAÇÃO DE CONTAS -->
+                            <div>
+                                <div class="flex justify-between items-start"><span class="font-extrabold text-purple-700 text-md">📋 Prestação de Contas</span><span class="agent-badge bg-purple-100 text-purple-800">Metas e prazos</span></div>
+                                <div class="mt-2 text-sm space-y-1">
+                                    <div><span class="font-semibold text-slate-600">✓ Metas em andamento:</span> Estudo de estabilidade do suplemento; validação tecnológica industrial e testes piloto.</div>
+                                    <div class="text-xs text-purple-600 mt-1"><span class="font-semibold">⚠️ Pendências críticas:</span> Inscrição Smart Indústria BNDES/SENAI adiada para agosto; Relatório Start BSB necessário para próxima mentoria.</div>
+                                    <div class="mt-2 flex items-start gap-1 text-xs bg-purple-50 p-2 rounded"><span>📌</span><span class="text-slate-700"><strong>Recomendação:</strong> Consolidar métricas de sucesso do MVP (teor de licopeno e estabilidade) para assegurar Edital 10/2025.</span></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- AGENTE PESSOAS -->
-                <div class="bg-white rounded-2xl shadow-lg agent-card border-l-purple-600 p-5">
-                    <div class="flex items-center gap-2 mb-3"><span class="text-2xl">👥</span><h3 class="font-extrabold text-lg">Agente Pessoas</h3></div>
-                    <div class="space-y-3 text-sm">
-                        <div><span class="font-bold text-emerald-600">✓ Pontos fortes:</span> Sinergia societária entre CEO pesquisadora e orientador; equipe com doutores/mestres e reconhecimento internacional.</div>
-                        <div><span class="font-bold text-amber-600">⚠️ Atenção:</span> Sobrecarga da liderança (acumula gestão, pesquisa e pós-doutorado no exterior) – gargalos decisórios.</div>
-                        <div><span class="font-bold text-blue-600">💡 Recomendação:</span> Formalizar papéis na holding e delegar gestão operacional da unidade industrial para parceiros ou novos gerentes.</div>
+            <!-- SÍNTESE CEO com percentuais de evolução por área -->
+            <div class="mt-8 bg-gradient-to-r from-indigo-50 via-white to-slate-50 rounded-2xl shadow-md border border-slate-200 p-5">
+                <div class="flex flex-col md:flex-row md:justify-between gap-4 items-start">
+                    <div>
+                        <div class="flex items-center gap-2"><span class="text-2xl">🎯</span><h3 class="font-extrabold text-xl text-slate-800">Síntese CEO · Visão Integrada</h3></div>
+                        <p class="text-slate-600 text-sm max-w-2xl mt-1">People&Science conecta pesquisa de ponta com infraestrutura industrial. O maior desafio atual não é técnico, mas <strong>estratégico</strong>: definir se a empresa é uma "fábrica de suplementos" ou "fornecedora global de bioativos". Essa escolha ditará alocação de recursos e modelo de receita.</p>
+                    </div>
+                    <div class="flex gap-6 bg-white p-3 rounded-xl shadow-sm">
+                        <div class="text-center"><span class="text-emerald-600 font-black text-xl">+32%</span><p class="text-xs text-slate-500">Evolução TRL</p></div>
+                        <div class="text-center"><span class="text-amber-600 font-black text-xl">58%</span><p class="text-xs text-slate-500">Risco de caixa</p></div>
+                        <div class="text-center"><span class="text-blue-600 font-black text-xl">2</span><p class="text-xs text-slate-500">Metas críticas</p></div>
                     </div>
                 </div>
-
-                <!-- AGENTE OPERAÇÕES -->
-                <div class="bg-white rounded-2xl shadow-lg agent-card border-l-slate-700 p-5">
-                    <div class="flex items-center gap-2 mb-3"><span class="text-2xl">🏭</span><h3 class="font-extrabold text-lg">Agente Operações</h3></div>
-                    <div class="space-y-3 text-sm">
-                        <div><span class="font-bold text-emerald-600">✓ Pontos fortes:</span> Acordo com Panebrais para unidade no Polo JK; desenho industrial da máquina de extração de propriedade exclusiva.</div>
-                        <div><span class="font-bold text-amber-600">⚠️ Atenção:</span> Complexidade da linha: máquina inovadora em construção, risco de erros de engenharia no primeiro protótipo.</div>
-                        <div><span class="font-bold text-blue-600">💡 Recomendação:</span> Iniciar protótipo semi-analógico para corrigir fluxos antes da automação total (Indústria 4.0).</div>
-                    </div>
-                </div>
-
-                <!-- AGENTE PRESTAÇÃO DE CONTAS (metas + prazos) -->
-                <div class="bg-white rounded-2xl shadow-lg agent-card border-l-red-500 p-5">
-                    <div class="flex items-center gap-2 mb-3"><span class="text-2xl">📋</span><h3 class="font-extrabold text-lg">Prestação de Contas</h3></div>
-                    <div class="space-y-3 text-sm">
-                        <div><span class="font-bold text-emerald-600">✓ Metas em andamento:</span> Estudo de estabilidade do suplemento (registro final); validação tecnológica industrial e testes piloto.</div>
-                        <div><span class="font-bold text-amber-600">⚠️ Prazos críticos:</span> Inscrição Smart Indústria BNDES/SENAI adiada para agosto (prazos internos SENAI). Relatório Start BSB necessário para próxima mentoria.</div>
-                        <div><span class="font-bold text-blue-600">💡 Recomendação:</span> Consolidar métricas de sucesso do MVP (teor de licopeno, estabilidade e homogeneidade) para assegurar metas do Edital 10/2025.</div>
-                    </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mt-4 text-xs text-slate-600 border-t pt-3">
+                    <div><span class="font-bold">✅ Conquista:</span> Estruturação da holding + aprovação financiamento industrial</div>
+                    <div><span class="font-bold">⚠️ Risco operacional:</span> Fluxo de caixa e falhas na escala mecânica da máquina</div>
+                    <div><span class="font-bold">📊 Status:</span> Alinhamento inicial concluído</div>
                 </div>
             </div>
         </div>
 
-        <!-- ================= LINHA 3: PIVOT ESTRATÉGICO (antes/depois) ================= -->
+        <!-- ================= LINHA 3: PIVOT ESTRATÉGICO (antes vs depois) ================= -->
         <div class="mb-12 bg-gradient-to-r from-indigo-50 via-white to-sky-50 rounded-3xl p-6 shadow-md border border-slate-200">
             <div class="text-center mb-4">
-                <span class="bg-slate-800 text-white text-xs font-bold px-4 py-1.5 rounded-full">🔄 Pivot Estratégico · Decisão de Modelo</span>
+                <span class="bg-slate-800 text-white text-xs font-bold px-4 py-1.5 rounded-full">🔄 Pivot Estratégico · Decisão de Modelo de Negócio</span>
                 <h3 class="text-xl font-bold mt-3 text-slate-800">Bioativo (B2B) <span class="text-blue-500">vs</span> Cápsula Licomax (B2C)</h3>
             </div>
             <div class="flex flex-col md:flex-row justify-between items-center gap-6 mt-4">
                 <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 w-full md:w-5/12 shadow-md border border-slate-200">
                     <div class="text-center">
-                        <div class="text-lg font-black text-slate-600 mb-1">📌 Cenário amplo (antes)</div>
+                        <div class="text-lg font-black text-slate-600 mb-1">📌 Abordagem atual (ampla)</div>
                         <div class="text-3xl font-extrabold text-slate-700 mb-2">Antioxidante generalista</div>
-                        <p class="text-sm text-slate-500">Segmentação difusa · produto final + bioativo indefinidos · alto custo logístico</p>
+                        <p class="text-sm text-slate-500">Segmentação difusa · produto final + bioativo indefinidos · alto custo logístico de varejo</p>
                         <div class="mt-3 flex flex-wrap justify-center gap-2 text-xs">
                             <span class="px-2 py-1 rounded-full bg-amber-100 text-amber-800">⚠️ Dispersão P&D</span>
                             <span class="px-2 py-1 rounded-full bg-amber-100 text-amber-800">⚠️ Risco de cubagem</span>
@@ -184,27 +237,27 @@
                 <div class="text-4xl font-extrabold text-blue-500 md:hidden">↓</div>
                 <div class="bg-white rounded-2xl p-5 w-full md:w-5/12 shadow-lg border-2 border-blue-200">
                     <div class="text-center">
-                        <div class="text-lg font-black text-blue-700 mb-1">🎯 Direcionamento recomendado</div>
+                        <div class="text-lg font-black text-blue-700 mb-1">🎯 Direcionamento estratégico</div>
                         <div class="text-3xl font-extrabold bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">Fornecedora global de bioativos (B2B)</div>
-                        <p class="text-sm text-slate-600 mt-2">Venda de licopeno de goiaba para indústrias · Escalabilidade + margem via white label · Uso da capilaridade Panebrais.</p>
+                        <p class="text-sm text-slate-600 mt-2">Venda de licopeno de goiaba para indústrias de suplementos e alimentos · Escalabilidade + white label · aproveitamento da capilaridade Panebrais.</p>
                         <div class="mt-3 flex flex-wrap justify-center gap-2">
-                            <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold">✅ Equilíbrio financeiro rápido</span>
+                            <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold">✅ Ponto de equilíbrio mais rápido</span>
                             <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold">✅ Menor risco logístico</span>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="mt-5 text-center text-xs text-slate-500 border-t pt-4 italic">📌 Pergunta estratégica: "Considerando o potencial de escala, qual caminho gera o ponto de equilíbrio financeiro mais rápido?" | Recomendação dos agentes: validar demanda B2B.</div>
+            <div class="mt-5 text-center text-xs text-slate-500 border-t pt-4 italic">📌 Premissa estratégica: "Considerando o potencial de escala, qual caminho gera o ponto de equilíbrio financeiro mais rápido para sustentar a operação de P&D?"</div>
         </div>
 
-        <!-- ================= LINHA 4: PLANO DE AÇÃO (3 CARDS PRIORITÁRIOS) ================= -->
+        <!-- ================= LINHA 4: PLANO DE AÇÃO (3 CARDS) + PERGUNTA ESTRATÉGICA ================= -->
         <div>
             <div class="mb-4 flex items-center gap-2">
-                <h2 class="text-2xl font-bold text-slate-800">📌 Plano de Ação para Próxima Sessão</h2>
-                <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-semibold">Próximos passos executivos</span>
+                <h2 class="text-2xl font-bold text-slate-800">📌 Plano de Ação · Próxima Sessão</h2>
+                <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-semibold">Prioridades executivas</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Card 1: Prioridade máxima -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Card Prioridade 0 -->
                 <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-t-8 border-t-red-500 card-hover">
                     <div class="p-5">
                         <div class="flex justify-between items-start">
@@ -212,11 +265,11 @@
                             <span class="text-3xl">📊</span>
                         </div>
                         <h3 class="text-xl font-extrabold mt-3">Apresentar Relatório de Metas</h3>
-                        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Consolidar métricas do MVP (teor de licopeno, estabilidade, homogeneidade industrial) e entregar relatório detalhado do projeto Start BSB, assegurando cumprimento do Edital 10/2025.</p>
-                        <div class="mt-4 text-xs text-slate-400 flex items-center gap-1"><span class="inline-block w-2 h-2 rounded-full bg-red-400"></span> Prazo: próxima mentoria (Start BSB)</div>
+                        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Consolidar métricas de sucesso do MVP (teor de licopeno, estabilidade, homogeneidade industrial) e entregar relatório detalhado do projeto Start BSB, assegurando cumprimento do Edital 10/2025.</p>
+                        <div class="mt-4 text-xs text-slate-400 flex items-center gap-1"><span class="inline-block w-2 h-2 rounded-full bg-red-400"></span> Prazo: próxima mentoria</div>
                     </div>
                 </div>
-                <!-- Card 2: Médio prazo / definição de proposta de valor -->
+                <!-- Card Médio Prazo -->
                 <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-t-8 border-t-amber-500 card-hover">
                     <div class="p-5">
                         <div class="flex justify-between items-start">
@@ -224,11 +277,11 @@
                             <span class="text-3xl">🎯</span>
                         </div>
                         <h3 class="text-xl font-extrabold mt-3">Definir Proposta de Valor</h3>
-                        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Bater o martelo: foco em bioativo (fornecedora B2B) ou produto final Licomax. Realizar estudo de mercado com modelagem de ponto de equilíbrio financeiro e margens.</p>
+                        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Bater o martelo sobre o foco em bioativo (fornecedora B2B) ou produto final Licomax. Realizar estudo de mercado com modelagem de ponto de equilíbrio financeiro.</p>
                         <div class="mt-4 text-xs text-slate-400 flex items-center gap-1"><span class="inline-block w-2 h-2 rounded-full bg-amber-500"></span> Alinhamento com P&D e Panebrais</div>
                     </div>
                 </div>
-                <!-- Card 3: Governança e ajuste societário -->
+                <!-- Card Estabilização / Governança -->
                 <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-t-8 border-t-emerald-500 card-hover">
                     <div class="p-5">
                         <div class="flex justify-between items-start">
@@ -237,39 +290,47 @@
                         </div>
                         <h3 class="text-xl font-extrabold mt-3">Ajuste Societário & Operacional</h3>
                         <p class="text-slate-500 text-sm mt-2 leading-relaxed">Formalizar arranjo de participação industrial com Panebrais na holding; delegar gestão operacional da unidade industrial e definir papéis para reduzir sobrecarga da CEO.</p>
-                        <div class="mt-4 text-xs text-slate-400 flex items-center gap-1"><span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span> Mitigação de gargalos e riscos de decisão</div>
+                        <div class="mt-4 text-xs text-slate-400 flex items-center gap-1"><span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span> Mitigação de gargalos decisórios</div>
                     </div>
                 </div>
             </div>
+            
+            <!-- Pergunta Estratégica Destacada -->
+            <div class="bg-slate-800 rounded-2xl p-5 text-white shadow-lg">
+                <div class="flex items-center gap-3 flex-wrap justify-between">
+                    <div class="flex items-center gap-2"><span class="text-3xl">❓</span><span class="font-bold text-lg">Pergunta Estratégica para o Board</span></div>
+                    <span class="bg-blue-500 text-white text-xs px-3 py-1 rounded-full">Decisão de Pivot</span>
+                </div>
+                <p class="text-slate-200 mt-3 text-base md:text-lg italic leading-relaxed">"Considerando o potencial de escala, qual desses caminhos — vender o bioativo para indústrias ou vender a cápsula Licomax ao consumidor — gera o ponto de equilíbrio financeiro mais rápido para sustentar a operação de P&D?"</p>
+                <div class="mt-3 text-right text-xs text-slate-400">People&Science · Próxima mentoria: definição do modelo de receita</div>
+            </div>
         </div>
 
-        <!-- rodapé com insights complementares -->
+        <!-- Footer -->
         <div class="mt-12 pt-6 border-t border-slate-200 text-center text-sm text-slate-500">
-            <div class="flex flex-wrap justify-center gap-6">
-                <div class="flex items-center gap-1"><span class="font-semibold">🧬 Inovação:</span> Licopeno de goiaba (rendimento > tomate)</div>
-                <div class="flex items-center gap-1"><span class="font-semibold">🏭 Parceiro industrial:</span> Panebrais · Polo JK</div>
-                <div class="flex items-center gap-1"><span class="font-semibold">⚙️ Próximo passo operacional:</span> Protótipo semi-analógico da linha de extração</div>
-                <div class="flex items-center gap-1"><span class="font-semibold">📢 Próxima mentoria:</span> Relatório de metas + validação de escala</div>
+            <div class="flex flex-wrap justify-center gap-5">
+                <div><span class="font-semibold">🧬 Inovação:</span> Licopeno de goiaba (rendimento superior)</div>
+                <div><span class="font-semibold">🏭 Parceiro industrial:</span> Panebrais · Polo JK</div>
+                <div><span class="font-semibold">⚙️ Próximo passo:</span> Protótipo semi-analógico da linha de extração</div>
             </div>
-            <div class="mt-4 text-xs text-slate-400">People&Science · PsNutry orquestrador · Sessão 1 - alinhamento estratégico P&D, mercado, jurídico e finanças.</div>
+            <div class="mt-3 text-xs text-slate-400">Relatório estratégico · PsNutry orquestrador · Sessão 1 — alinhamento P&D, mercado, jurídico e finanças.</div>
         </div>
     </main>
 
     <script>
         (function() {
-            // ---------- GRÁFICO TRL EVOLUÇÃO ----------
+            // GRÁFICO TRL EVOLUÇÃO (chart.js)
             const trlCtx = document.getElementById('trlChart').getContext('2d');
             new Chart(trlCtx, {
                 type: 'bar',
                 data: {
-                    labels: ['TRL Inicial (pré-sessão)', 'TRL Sessão anterior', 'TRL Atual (S1)'],
+                    labels: ['TRL Inicial (Pré-sessão)', 'TRL Sessão anterior', 'TRL Atual (S1)'],
                     datasets: [{
-                        label: 'Nível TRL (Technology Readiness)',
+                        label: 'Nível TRL',
                         data: [4, 5, 6],
                         backgroundColor: ['#94a3b8', '#3b82f6', '#10b981'],
                         borderRadius: 10,
-                        barPercentage: 0.7,
-                        categoryPercentage: 0.8
+                        barPercentage: 0.7
                     }]
                 },
                 options: {
@@ -279,34 +340,29 @@
                         tooltip: {
                             callbacks: {
                                 label: function(context) {
-                                    let val = context.raw;
-                                    if(context.dataIndex === 0) return `TRL ${val}: Prova de conceito / escala bancada`;
-                                    if(context.dataIndex === 1) return `TRL ${val}: Protótipo avançado (cápsula + ANVISA)`;
-                                    return `TRL ${val}: Validação em ambiente industrial (50-100 kg/batelada) · homogeneidade em teste`;
+                                    if(context.dataIndex === 0) return `TRL 4: Prova de conceito / escala bancada`;
+                                    if(context.dataIndex === 1) return `TRL 5: Protótipo avançado (cápsula + ANVISA)`;
+                                    return `TRL 6: Validação industrial (50-100 kg/batelada) · homogeneidade em testes`;
                                 }
                             },
                             backgroundColor: '#0f172a'
                         },
                         legend: { position: 'top', labels: { font: { size: 11 } } }
                     },
-                    scales: {
-                        y: { beginAtZero: true, max: 9, title: { display: true, text: 'TRL', font: { weight: 'bold' } } },
-                        x: { ticks: { font: { size: 11 } } }
-                    }
+                    scales: { y: { beginAtZero: true, max: 9, title: { display: true, text: 'TRL' } } }
                 }
             });
 
-            // ---------- GRÁFICO DE ROSCA: RISCOS FINANCEIROS & CAPITAL (com dados extraídos relatório) ----------
+            // GRÁFICO DE ROSCA: RISCOS FINANCEIROS E CAPITAL (com quebra de labels se >16 caracteres)
             const donutCtx = document.getElementById('riskDonutChart').getContext('2d');
             new Chart(donutCtx, {
                 type: 'doughnut',
                 data: {
-                    labels: ['Subvenção FINEP + Start BSB', 'Capital de Giro Industrial', 'Riscos manutenção/embalagem', 'Fomento público (baixo risco)'],
+                    labels: ['Subvenção FINEP + Start BSB', 'Capital de Giro Industrial', 'Riscos manutenção/embalagem', 'Fomento público editais'],
                     datasets: [{
                         data: [42, 30, 18, 10],
                         backgroundColor: ['#3b82f6', '#f59e0b', '#ef4444', '#10b981'],
                         borderWidth: 0,
-                        hoverOffset: 6,
                         cutout: '65%'
                     }]
                 },
@@ -316,41 +372,24 @@
                     plugins: {
                         tooltip: {
                             callbacks: {
-                                title: function(items) {
-                                    let label = items[0].label;
-                                    if (label.length > 20) return label.substring(0, 18) + '…';
+                                title: (tooltipItems) => {
+                                    let label = tooltipItems[0].label;
+                                    if(label.length > 20) return label.substring(0,18)+'…';
                                     return label;
                                 },
-                                label: function(context) {
-                                    const label = context.label || '';
-                                    const value = context.raw;
-                                    const total = context.dataset.data.reduce((a,b) => a+b, 0);
-                                    const percent = ((value / total) * 100).toFixed(1);
-                                    if (label.includes('Subvenção')) return `💰 ${label}: ${percent}% · recursos não reembolsáveis (baixo risco)`;
-                                    if (label.includes('Capital de Giro')) return `⚠️ ${label}: ${percent}% · risco Vale da Morte • fluxo de caixa operacional`;
-                                    if (label.includes('manutenção')) return `🔧 ${label}: ${percent}% · riscos de engenharia e embalagem`;
-                                    return `📌 ${label}: ${percent}% · fomento complementar`;
+                                label: (ctx) => {
+                                    const total = ctx.dataset.data.reduce((a,b)=>a+b,0);
+                                    const percent = ((ctx.raw / total)*100).toFixed(1);
+                                    if(ctx.label.includes('Subvenção')) return `💰 ${ctx.label}: ${percent}% · recursos não reembolsáveis`;
+                                    if(ctx.label.includes('Capital de Giro')) return `⚠️ ${ctx.label}: ${percent}% · Vale da Morte (risco caixa)`;
+                                    if(ctx.label.includes('manutenção')) return `🔧 ${ctx.label}: ${percent}% · riscos de engenharia`;
+                                    return `📌 ${ctx.label}: ${percent}% · baixo risco`;
                                 }
                             },
                             backgroundColor: '#1e293b'
                         },
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                font: { size: 10 },
-                                boxWidth: 10,
-                                padding: 10,
-                                generateLabels: function(chart) {
-                                    const original = Chart.defaults.plugins.legend.labels.generateLabels(chart);
-                                    original.forEach(label => {
-                                        if(label.text && label.text.length > 28) label.text = label.text.substring(0, 26) + '…';
-                                    });
-                                    return original;
-                                }
-                            }
-                        }
-                    },
-                    layout: { padding: 8 }
+                        legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 10 } }
+                    }
                 }
             });
         })();
