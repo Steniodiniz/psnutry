@@ -10,15 +10,21 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        * { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+        * { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
         body { background: #f0f4f8; scroll-behavior: smooth; }
         .card-hover { transition: all 0.2s ease; }
         .card-hover:hover { transform: translateY(-3px); box-shadow: 0 20px 25px -12px rgba(0,0,0,0.2); }
         .gradient-green { background: linear-gradient(135deg, #0f2e1a, #0f5c2f); }
         .gradient-red { background: linear-gradient(135deg, #4a0e0e, #b91c1c); }
         .gradient-purple { background: linear-gradient(135deg, #2e1a4a, #6d28d9); }
-        .agent-badge { @apply text-[10px] font-bold px-2 py-0.5 rounded-full w-fit; }
-        .tooltip-custom { background: #0f172a; border-radius: 12px; padding: 6px 12px; }
+        .gradient-indigo { background: linear-gradient(135deg, #4c1d95, #7c3aed); }
+        .agent-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            width: fit-content;
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -90,13 +96,7 @@
         </div>
 
         <!-- ================= LINHA 2: PAINEL DOS AGENTES (ANÁLISE POR ESPECIALIDADE - 3 COLUNAS SEMÂNTICAS) ================= -->
-        <!-- Extração inteligente: Agentes identificados: Produto, Mercado, Finanças, Pessoas, Operações, Prestação de Contas -->
-        <!-- Classificação semântica:
-             Coluna 1 (Metas & Avanços): Produto, Mercado -> foco em progresso e evolução
-             Coluna 2 (Riscos & Atenção): Finanças, Operações -> riscos e gargalos críticos
-             Coluna 3 (Pendências & Adequações): Pessoas, Prestação de Contas -> governança, ajustes e documentação
-        -->
-        <div class="mb-12">
+        <div class="mb-8">
             <div class="flex flex-wrap items-center justify-between border-b border-slate-200 pb-3 mb-6">
                 <h2 class="text-2xl font-bold text-slate-800">🧠 Análise por Agentes Especialistas</h2>
                 <span class="text-xs bg-slate-100 px-4 py-1.5 rounded-full text-slate-600 font-medium">Visão 360° · Classificação semântica</span>
@@ -117,7 +117,7 @@
                                 <div class="mt-2 text-sm space-y-1">
                                     <div><span class="font-semibold text-slate-600">✓ Pontos fortes:</span> Diferencial biotecnológico (licopeno goiaba, rendimento superior), cápsula de gel com rótulo ANVISA aprovado, linha industrial 4.0 exclusiva.</div>
                                     <div class="text-xs text-amber-600 mt-1"><span class="font-semibold">⚠️ Atenção:</span> Dualidade de proposta (bioativo vs produto final); validação de escala (homogeneidade 50-100kg).</div>
-                                    <div class="mt-2 flex items-start gap-1 text-xs bg-slate-50 p-2 rounded"><span>🎯</span><span class="text-slate-700"><strong>Recomendação:</strong> Definir proposta de valor — “ciência por trás do bioativo” ou “marca de suplementos” para evitar dispersão no P&D.</span></div>
+                                    <div class="mt-2 flex items-start gap-1 text-xs bg-slate-50 p-2 rounded"><span>🎯</span><span class="text-slate-700"><strong>Recomendação:</strong> Definir proposta de valor — "ciência por trás do bioativo" ou "marca de suplementos" para evitar dispersão no P&D.</span></div>
                                 </div>
                             </div>
                             <!-- AGENTE MERCADO -->
@@ -147,7 +147,7 @@
                                 <div class="mt-2 text-sm space-y-1">
                                     <div><span class="font-semibold text-slate-600">✓ Pontos fortes:</span> Captação FINEP + Start BSB; uso de capital de pesquisa para etapas de alto risco.</div>
                                     <div class="text-xs text-red-600 mt-1"><span class="font-semibold">⚠️ Risco prioritário:</span> Fluxo de caixa na transição P&D → produção recorrente; recursos governamentais não cobrem custos operacionais diretos. Capital de giro para insumos e manutenção.</div>
-                                    <div class="mt-2 flex items-start gap-1 text-xs bg-red-50 p-2 rounded"><span>⚠️</span><span class="text-slate-700"><strong>Recomendação:</strong> Estruturar plano de fluxo de caixa para o “Vale da Morte”, prevendo custos de manutenção, embalagem e operação piloto.</span></div>
+                                    <div class="mt-2 flex items-start gap-1 text-xs bg-red-50 p-2 rounded"><span>⚠️</span><span class="text-slate-700"><strong>Recomendação:</strong> Estruturar plano de fluxo de caixa para o "Vale da Morte", prevendo custos de manutenção, embalagem e operação piloto.</span></div>
                                 </div>
                             </div>
                             <!-- AGENTE OPERAÇÕES -->
@@ -163,7 +163,7 @@
                     </div>
                 </div>
 
-                <!-- COLUNA 3: PENDÊNCIAS & ADEQUAÇÕES (Pessoas + Prestação de Contas) -->
+                <!-- COLUNA 3: PENDÊNCIAS & ADEQUAÇÕES (Pessoas) -->
                 <div class="flex flex-col gap-5">
                     <div class="rounded-2xl shadow-xl overflow-hidden border border-purple-200 card-hover h-full">
                         <div class="gradient-purple px-5 py-3 text-white">
@@ -172,21 +172,12 @@
                         </div>
                         <div class="bg-white p-5 space-y-5">
                             <!-- AGENTE PESSOAS -->
-                            <div class="border-b border-slate-100 pb-3 last:border-0">
+                            <div>
                                 <div class="flex justify-between items-start"><span class="font-extrabold text-purple-700 text-md">👥 Agente Pessoas</span><span class="agent-badge bg-purple-100 text-purple-800">Sobrecarga de liderança</span></div>
                                 <div class="mt-2 text-sm space-y-1">
                                     <div><span class="font-semibold text-slate-600">✓ Pontos fortes:</span> Sinergia societária entre CEO e orientador; equipe com doutores/mestres e reconhecimento internacional.</div>
                                     <div class="text-xs text-purple-600 mt-1"><span class="font-semibold">⚠️ Pendência:</span> CEO acumula gestão, pesquisa e pós-doutorado no exterior → gargalos decisórios.</div>
                                     <div class="mt-2 flex items-start gap-1 text-xs bg-purple-50 p-2 rounded"><span>📌</span><span class="text-slate-700"><strong>Recomendação:</strong> Formalizar papéis na holding e delegar gestão operacional da unidade industrial para novos gerentes/parceiros.</span></div>
-                                </div>
-                            </div>
-                            <!-- AGENTE PRESTAÇÃO DE CONTAS -->
-                            <div>
-                                <div class="flex justify-between items-start"><span class="font-extrabold text-purple-700 text-md">📋 Prestação de Contas</span><span class="agent-badge bg-purple-100 text-purple-800">Metas e prazos</span></div>
-                                <div class="mt-2 text-sm space-y-1">
-                                    <div><span class="font-semibold text-slate-600">✓ Metas em andamento:</span> Estudo de estabilidade do suplemento; validação tecnológica industrial e testes piloto.</div>
-                                    <div class="text-xs text-purple-600 mt-1"><span class="font-semibold">⚠️ Pendências críticas:</span> Inscrição Smart Indústria BNDES/SENAI adiada para agosto; Relatório Start BSB necessário para próxima mentoria.</div>
-                                    <div class="mt-2 flex items-start gap-1 text-xs bg-purple-50 p-2 rounded"><span>📌</span><span class="text-slate-700"><strong>Recomendação:</strong> Consolidar métricas de sucesso do MVP (teor de licopeno e estabilidade) para assegurar Edital 10/2025.</span></div>
                                 </div>
                             </div>
                         </div>
@@ -211,6 +202,81 @@
                     <div><span class="font-bold">✅ Conquista:</span> Estruturação da holding + aprovação financiamento industrial</div>
                     <div><span class="font-bold">⚠️ Risco operacional:</span> Fluxo de caixa e falhas na escala mecânica da máquina</div>
                     <div><span class="font-bold">📊 Status:</span> Alinhamento inicial concluído</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LINHA 2.5: PRESTAÇÃO DE CONTAS & ADERÊNCIA EDITAL ================= -->
+        <!-- Ativado pois o relatório contém Agente Prestação de Contas + menções a Editais (Start BSB, Edital 10/2025, FINEP, Smart Indústria) -->
+        <div class="mb-12">
+            <div class="rounded-2xl shadow-xl overflow-hidden border border-indigo-200">
+                <div class="gradient-indigo px-6 py-4 text-white">
+                    <div class="flex flex-wrap justify-between items-center gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">📋</span>
+                            <h2 class="font-extrabold text-xl">Agente Prestação de Contas</h2>
+                            <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">Edital StartBSB · Subvenção Econômica FINEP</span>
+                        </div>
+                        <span class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">⏳ Prazo crítico: Relatório Start BSB pendente</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6">
+                    <!-- Grid 4 colunas -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-6">
+                        <!-- Metas em Andamento -->
+                        <div class="bg-emerald-50 rounded-xl p-4 border-l-4 border-emerald-500">
+                            <div class="flex items-center gap-2 mb-2"><span class="text-lg">🎯</span><h3 class="font-bold text-slate-800">Metas em Andamento</h3></div>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-start gap-2"><span class="text-emerald-600">⏳</span> <span><strong>Meta 1:</strong> Estudo de estabilidade do suplemento para registro final ANVISA</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-600">⏳</span> <span><strong>Meta 2:</strong> Validação tecnológica industrial e testes piloto (50-100 kg/batelada)</span></li>
+                                <li class="flex items-start gap-2"><span class="text-amber-500">⚠️</span> <span><strong>Inscrição Smart Indústria:</strong> Adiada para agosto (prazos SENAI)</span></li>
+                            </ul>
+                        </div>
+                        <!-- Riscos de Cumprimento -->
+                        <div class="bg-red-50 rounded-xl p-4 border-l-4 border-red-500">
+                            <div class="flex items-center gap-2 mb-2"><span class="text-lg">❗</span><h3 class="font-bold text-slate-800">Riscos de Cumprimento</h3></div>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-start gap-2"><span class="text-red-500">❗</span> <span>Relatório Start BSB não entregue - necessidade de preparo para próxima mentoria</span></li>
+                                <li class="flex items-start gap-2"><span class="text-red-500">❗</span> <span>Prazos internos do SENAI causaram adiamento da inscrição no Smart Indústria BNDES</span></li>
+                                <li class="flex items-start gap-2"><span class="text-red-500">❗</span> <span>Métricas de sucesso do MVP ainda não consolidadas para o Edital 10/2025</span></li>
+                            </ul>
+                        </div>
+                        <!-- Avanços vs Sessão Anterior -->
+                        <div class="bg-blue-50 rounded-xl p-4 border-l-4 border-blue-500">
+                            <div class="flex items-center gap-2 mb-2"><span class="text-lg">▲</span><h3 class="font-bold text-slate-800">Avanços (S0 → S1)</h3></div>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-start gap-2"><span class="text-blue-500">▲</span> <span>Estruturação da holding jurídica concluída</span></li>
+                                <li class="flex items-start gap-2"><span class="text-blue-500">▲</span> <span>Financiamento industrial aprovado via subvenção FINEP</span></li>
+                                <li class="flex items-start gap-2"><span class="text-blue-500">▲</span> <span>Parceria industrial formalizada com Panebrais (Polo JK)</span></li>
+                            </ul>
+                        </div>
+                        <!-- Ações Recomendadas -->
+                        <div class="bg-purple-50 rounded-xl p-4 border-l-4 border-purple-500">
+                            <div class="flex items-center gap-2 mb-2"><span class="text-lg">📌</span><h3 class="font-bold text-slate-800">Ações Recomendadas</h3></div>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-start gap-2"><span class="text-purple-500">📄</span> <span>Preparar relatório de andamento Start BSB para próxima mentoria</span></li>
+                                <li class="flex items-start gap-2"><span class="text-purple-500">🔐</span> <span>Consolidar métricas de sucesso do MVP (teor de licopeno e estabilidade)</span></li>
+                                <li class="flex items-start gap-2"><span class="text-purple-500">📂</span> <span>Assegurar cumprimento das metas técnicas do Edital 10/2025</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Tema Crítico Destacado -->
+                    <div class="bg-slate-800 rounded-xl p-4 mb-4">
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">⚠️</span>
+                                <span class="font-bold text-white">Tema Crítico: Documentação e Prazos Regulatórios</span>
+                            </div>
+                            <span class="bg-amber-500 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">Subvenção FINEP + Start BSB ativos</span>
+                        </div>
+                        <p class="text-slate-300 text-sm mt-2">O maior risco de compliance está no atraso da documentação do Start BSB e na inscrição do Smart Indústria BNDES/SENAI, que pode comprometer o fluxo de recursos na fase de transição industrial.</p>
+                    </div>
+                    
+                    <!-- Recomendação Final do Agente -->
+                    <div class="bg-slate-100 rounded-xl p-4 italic text-slate-700 border-l-4 border-indigo-500">
+                        <span class="font-bold text-indigo-600">💡 Recomendação Final do Agente:</span> Consolidar as métricas de sucesso do MVP (teor de licopeno e estabilidade) para assegurar o cumprimento das metas técnicas do Edital 10/2025 e preparar o relatório de andamento do projeto Start BSB para a próxima mentoria.
+                    </div>
                 </div>
             </div>
         </div>
@@ -319,7 +385,7 @@
 
     <script>
         (function() {
-            // GRÁFICO TRL EVOLUÇÃO (chart.js)
+            // GRÁFICO TRL EVOLUÇÃO
             const trlCtx = document.getElementById('trlChart').getContext('2d');
             new Chart(trlCtx, {
                 type: 'bar',
@@ -353,7 +419,7 @@
                 }
             });
 
-            // GRÁFICO DE ROSCA: RISCOS FINANCEIROS E CAPITAL (com quebra de labels se >16 caracteres)
+            // GRÁFICO DE ROSCA: RISCOS FINANCEIROS
             const donutCtx = document.getElementById('riskDonutChart').getContext('2d');
             new Chart(donutCtx, {
                 type: 'doughnut',
